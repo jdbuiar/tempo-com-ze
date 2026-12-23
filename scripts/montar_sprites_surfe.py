@@ -239,7 +239,8 @@ def reanchor(src, cols, rows, out):
 
 if (SRC / 'ze-surf-walk-10-original.webp').exists():
     zs, zc = reanchor(SRC / 'ze-surf-walk-10-original.webp', 5, 2, 'ze-surf-walk-10.webp')
-    STEPS['ze-surf'] = foot_steps(zs, 1, zc)
+    # O passo dele é medido à mão (ZE_SURF_WALK em surf-ze.js): foot_steps só serve para ciclos de 24 quadros,
+    # porque corta recuos acima de 22 px, e com 10 quadros o pé recua até 69 px de um para o outro.
 
 ratios['jorge'] = JORGE
 # (nome do arquivo walk-NOME.png, proporção do personagem, sentido em que anda no site, espelhar?)
